@@ -39,3 +39,29 @@ the raw client source spreadsheet (some tabs contain confidential dealer cost da
   tabs, not a clean spec catalog — shallower data (no Class/Tire/Fuel/Voltage/Capacity).
 - Genie (~112 rows) and Clark (~10 rows) had incomplete template rows with no Model — dropped
   from this cleaned catalog.
+
+## Repo layout
+
+- `data/` — shared master catalog. All four sites pull from this; it is never edited
+  per-site (see "Branching" below).
+- `docs/architecture.md` — WordPress data model (CPT/taxonomy/ACF), Elementor Theme
+  Builder plan, import workflow, spec-sheet hosting requirement, product photo status.
+- `docs/client-requirements.md` — New vs. Used Equipment requirements from client meeting
+  notes, including the direct Nate Sherwood quote on spec sheets and the site-exclusivity
+  rule for used units.
+- `docs/design-prompts.md` — working Claude Design prompts for the inventory pages
+  (kickoff + New Equipment + Used Equipment), with the real sample data used to build them.
+- `sites/{ajg,cof,mmh,mof}/` — per-site artifacts once built: curated/filtered import
+  CSVs, ACF field group exports, Elementor template exports.
+
+## Branching
+
+All four sites read from the same `data/` and `docs/` on `main` — there's no per-site
+fork of the shared master catalog. Site-specific build artifacts live in each site's own
+`sites/{site}/` folder on `main` rather than on separate long-lived branches, since
+there's no competing/conflicting work here that needs git-level isolation (these are data
+exports and reference docs, not application code under parallel development). This also
+means anyone can browse "what does AJG have" and "what's in the master catalog" side by
+side without switching branches. Use a short-lived feature branch + PR for any one-off
+change you want reviewed before it lands on `main`, same as any other repo — just don't
+make a permanent branch per site.
