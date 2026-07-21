@@ -1,0 +1,20 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Never commit product/unit photography here — it belongs in the client's
+# Drive or directly in each site's WP media library, not versioned in git.
+/images/
+/photos/
+*.jpg
+*.jpeg
+*.png
+*.webp
+!docs/**/*.png
+
+# Never commit the raw client source spreadsheet — some tabs (Advance/Viper)
+# contain confidential dealer cost data that didn't make it into the cleaned
+# catalog. Only the cleaned CSV in /data belongs here.
+*Inventory All Manufacturer*.xlsx
+*cost sheet*
